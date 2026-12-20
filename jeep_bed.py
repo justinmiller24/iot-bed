@@ -477,15 +477,12 @@ headlight_right_button.when_pressed = on_headlight_right_button_press
 # roughly 20 seconds with no other visible cue that it's done.
 
 def flash_ready_indicator(times=3, on_seconds=0.15, off_seconds=0.15):
-    startup_sound.play()
     for _ in range(times):
         headlight_left_led.on()
         headlight_right_led.on()
-        horn_led.on()
         time.sleep(on_seconds)
         headlight_left_led.off()
         headlight_right_led.off()
-        horn_led.off()
         time.sleep(off_seconds)
 
 
